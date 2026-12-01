@@ -1,5 +1,5 @@
-import { isEscapeKey } from './utils.js';
-import { COMMENTS_DISPLAY, commentConfig } from './configs.js';
+import { isEscapeKey, setImg, closePopupElem } from './utils.js';
+import { COMMENTS_DISPLAY, CommentConfig } from './configs.js';
 import { createCommentsFragment } from './create-comments-fragment.js';
 
 // Функция создает полноэкранный экран
@@ -19,47 +19,40 @@ function createFullscreen(fullScreenElem, {
   const closeBtn = fullScreenElem.querySelector('.big-picture__cancel');
   const totalComments = comments.length;
   let shownCommentsCount = Math.min(COMMENTS_DISPLAY, totalComments);
+  const formAbortController = new AbortController();
+  const { signal } = formAbortController;
 
-  fullScreenPicture.src = url;
-  fullScreenPicture.alt = description;
+  setImg(fullScreenPicture, url, description);
   likesCountElem.textContent = likesCount;
   commentsShownCountElem.textContent = shownCommentsCount;
   commentsTotalCountElem.textContent = totalComments;
   pictureDescription.textContent = description;
   commentsListElem.innerHTML = '';
 
-  commentsListElem.append(createCommentsFragment(comments, 0, COMMENTS_DISPLAY, totalComments, commentConfig));
+  commentsListElem.append(createCommentsFragment(comments, 0, COMMENTS_DISPLAY, totalComments, CommentConfig));
 
   const addCommentsToView = () => {
     const nextMaxCommentsCount = shownCommentsCount + COMMENTS_DISPLAY;
     commentsShownCountElem.textContent = Math.min(nextMaxCommentsCount, totalComments);
 
-    commentsListElem.append(createCommentsFragment(comments, shownCommentsCount, nextMaxCommentsCount, totalComments, commentConfig));
+    commentsListElem.append(createCommentsFragment(comments, shownCommentsCount, nextMaxCommentsCount, totalComments, CommentConfig));
     shownCommentsCount = nextMaxCommentsCount;
   };
 
   const onEscapeKeydown = (evt) => {
     if (isEscapeKey(evt)) {
-      closeFullscreen();
+      closePopupElem(fullScreenElem, formAbortController);
     }
   };
 
   const onClosePictureClicked = (evt) => {
     evt.preventDefault();
-    closeFullscreen();
+    closePopupElem(fullScreenElem, formAbortController);
   };
 
-  document.addEventListener('keydown', onEscapeKeydown);
-  closeBtn.addEventListener('click', onClosePictureClicked);
-  commentsLoaderBtn.addEventListener('click', addCommentsToView);
-
-  function closeFullscreen() {
-    fullScreenElem.classList.add('hidden');
-    document.removeEventListener('keydown', onEscapeKeydown);
-    closeBtn.removeEventListener('click', onClosePictureClicked);
-    commentsLoaderBtn.removeEventListener('click', addCommentsToView);
-    document.querySelector('body').classList.remove('modal-open');
-  }
+  document.addEventListener('keydown', onEscapeKeydown, { signal });
+  closeBtn.addEventListener('click', onClosePictureClicked, { signal });
+  commentsLoaderBtn.addEventListener('click', addCommentsToView, { signal });
 
   document.body.classList.add('modal-open');
   fullScreenElem.classList.remove('hidden');

@@ -35,9 +35,23 @@ const RenderPictureConfig = Object.freeze({
 
 const COMMENTS_DISPLAY = 5;
 
-const commentConfig = Object.freeze({
-  COMMENT_WIDTH: 35,
-  COMMENT_HEIGHT: 35
+const formDataConfig = Object.freeze({
+  HASH_MIN_LENGTH: 1,
+  HASH_MAX_COUNT: 5,
+  DESCRIPTION_MAX_LENGTH: 140,
+  INITIAL_UPLOAD_IMAGE_SCALE: 1,
+  UPLOAD_IMAGE_SCALE_STEP: 25
 });
 
-export { MockConfig, RenderPictureConfig, COMMENTS_DISPLAY, commentConfig };
+const CommentConfig = Object.freeze({
+  COMMENT_WIDTH: 35,
+  COMMENT_HEIGHT: 35,
+});
+
+export {
+  MockConfig,
+  RenderPictureConfig,
+  COMMENTS_DISPLAY,
+  CommentConfig,
+  formDataConfig
+};
