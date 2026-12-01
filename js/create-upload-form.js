@@ -22,16 +22,21 @@ function createUploadForm(file) {
 
   setImg(imgUploadPreview, URL.createObjectURL(file), 'Предварительный просмотр фотографии');
 
-  const onCloseUploadPreviewBtn = (evt) => {
-    evt.preventDefault();
+  const closeUploadForm = () => {
+    uploadForm.reset();
     resetForm();
     closePopupElem(imgUploadOverlay, formAbortController);
+    imgUploadPreview.style.transform = '';
+  };
+
+  const onCloseUploadPreviewBtn = (evt) => {
+    evt.preventDefault();
+    closeUploadForm();
   };
 
   const onEscapeKeydown = (evt) => {
     if (isEscapeKey(evt)) {
-      resetForm();
-      closePopupElem(imgUploadOverlay, formAbortController);
+      closeUploadForm();
     }
   };
 
@@ -42,8 +47,7 @@ function createUploadForm(file) {
       return 0;
     }
 
-    resetForm();
-    closePopupElem(imgUploadOverlay, formAbortController);
+    closeUploadForm();
   };
 
   const onUploadFormFieldEscKeydown = (evt) => {
