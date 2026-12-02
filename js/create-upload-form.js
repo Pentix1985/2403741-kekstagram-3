@@ -1,6 +1,7 @@
 import { setImg, closePopupElem, isEscapeKey } from './utils.js';
 import { initScaleEditor } from './create-scale-editor.js';
 import { isFormValid, resetForm } from './upload-form-validate.js';
+import { initEffectsEditor } from './create-effects-editor.js';
 
 function createUploadForm(file) {
   const imgUploadOverlay = document.querySelector('.img-upload__overlay');
@@ -26,7 +27,6 @@ function createUploadForm(file) {
     uploadForm.reset();
     resetForm();
     closePopupElem(imgUploadOverlay, formAbortController);
-    imgUploadPreview.style.transform = '';
   };
 
   const onCloseUploadPreviewBtn = (evt) => {
@@ -58,11 +58,12 @@ function createUploadForm(file) {
 
   imgUploadPreviewCloseBtn.addEventListener('click', onCloseUploadPreviewBtn, { signal });
   document.addEventListener('keydown', onEscapeKeydown, { signal });
-  submitBtn.addEventListener('click', onSubmitForm);
+  submitBtn.addEventListener('click', onSubmitForm, { signal });
   hashtags.addEventListener('keydown', onUploadFormFieldEscKeydown, { signal });
   description.addEventListener('keydown', onUploadFormFieldEscKeydown, { signal });
 
-  initScaleEditor(scaleControlValue, scaleControlValueSmaller, scaleControlValueBigger, imgUploadPreview);
+  initScaleEditor(scaleControlValue, scaleControlValueSmaller, scaleControlValueBigger, imgUploadPreview, signal);
+  initEffectsEditor(uploadForm, imgUploadPreview, signal);
 
   imgUploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
