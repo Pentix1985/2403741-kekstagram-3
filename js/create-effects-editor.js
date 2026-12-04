@@ -10,7 +10,7 @@ function initEffectsEditor(formElem, imgUploadPreview, signal) {
   let currentEffect = currentEffectElem?.value;
 
   noUiSlider.create(sliderElement, { range: { min: 0, max: 1 },
-    start: 0, });
+    start: 0, connect: 'lower' });
 
   if (currentEffect === 'none') {
     sliderContainer.classList.add('visually-hidden');
