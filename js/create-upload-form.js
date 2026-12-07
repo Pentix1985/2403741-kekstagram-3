@@ -2,6 +2,8 @@ import { setImg, closePopupElem, isEscapeKey } from './utils.js';
 import { initScaleEditor } from './create-scale-editor.js';
 import { isFormValid, resetForm } from './upload-form-validate.js';
 import { initEffectsEditor } from './create-effects-editor.js';
+import { uploadNewPicture } from './api.js';
+import { showModal } from './messages.js';
 
 function createUploadForm(file) {
   const imgUploadOverlay = document.querySelector('.img-upload__overlay');
@@ -42,12 +44,23 @@ function createUploadForm(file) {
 
   const onSubmitForm = (evt) => {
     evt.preventDefault();
+    submitBtn.disabled = true;
 
     if (!isFormValid()) {
-      return 0;
+      return;
     }
 
-    closeUploadForm();
+    uploadNewPicture(new FormData(uploadForm))
+      .then(() => {
+        closeUploadForm();
+        showModal('Изображение успешно загружено!', false);
+      })
+      .catch(() => {
+        showModal('Ошибка загрузки изображения', true);
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+      });
   };
 
   const onUploadFormFieldEscKeydown = (evt) => {
@@ -58,7 +71,7 @@ function createUploadForm(file) {
 
   imgUploadPreviewCloseBtn.addEventListener('click', onCloseUploadPreviewBtn, { signal });
   document.addEventListener('keydown', onEscapeKeydown, { signal });
-  submitBtn.addEventListener('click', onSubmitForm, { signal });
+  uploadForm.addEventListener('submit', onSubmitForm, { signal });
   hashtags.addEventListener('keydown', onUploadFormFieldEscKeydown, { signal });
   description.addEventListener('keydown', onUploadFormFieldEscKeydown, { signal });
 
