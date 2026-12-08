@@ -18,14 +18,20 @@ function createUploadForm(file) {
   const uploadForm = document.querySelector('.img-upload__form');
   const hashtags = uploadForm.querySelector('.text__hashtags');
   const description = uploadForm.querySelector('.text__description');
+  const previews = uploadForm.querySelectorAll('.effects__preview');
 
   if (imgUploadPreview.src.startsWith('blob:')) {
     URL.revokeObjectURL(imgUploadPreview.src);
   }
 
-  setImg(imgUploadPreview, URL.createObjectURL(file), 'Предварительный просмотр фотографии');
+  const objectURL = URL.createObjectURL(file);
+  setImg(imgUploadPreview, objectURL, 'Предварительный просмотр фотографии');
+  previews.forEach((preview) => {
+    preview.style.backgroundImage = `url(${objectURL})`;
+  });
 
   const closeUploadForm = () => {
+    URL.revokeObjectURL(objectURL);
     uploadForm.reset();
     resetForm();
     closePopupElem(imgUploadOverlay, formAbortController);
@@ -44,11 +50,12 @@ function createUploadForm(file) {
 
   const onSubmitForm = (evt) => {
     evt.preventDefault();
-    submitBtn.disabled = true;
 
     if (!isFormValid()) {
       return;
     }
+
+    submitBtn.disabled = true;
 
     uploadNewPicture(new FormData(uploadForm))
       .then(() => {

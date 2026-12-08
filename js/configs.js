@@ -26,6 +26,7 @@ const formDataConfig = Object.freeze({
   MIN_UPLOAD_IMAGE_SCALE: 25,
   MAX_UPLOAD_IMAGE_SCALE: 100,
   UPLOAD_IMAGE_SCALE_STEP: 25,
+  FILE_TYPES: ['jpg', 'jpeg', 'png'],
   EFFECTS: {
     none: { filter: 'none', expansion: '', min: 0, max: 1, step: 0.1 },
     chrome: { filter: 'grayscale', expansion: '', min: 0, max: 1, step: 0.1 },

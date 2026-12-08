@@ -2,6 +2,7 @@ import { RenderPictureConfig } from './configs.js';
 import { createPictures } from './create-pictures.js';
 import { createFullscreen } from './create-fullscreen.js';
 import { createUploadForm } from './create-upload-form.js';
+import { isFileImg } from './utils.js';
 
 function createGallery(galleryContainerClassName, data) {
   const pictures = createPictures(galleryContainerClassName, data, RenderPictureConfig);
@@ -27,7 +28,7 @@ function createGallery(galleryContainerClassName, data) {
   const onClickUploadImg = (evt) => {
     const file = evt.target.files[0];
 
-    if (!file) {
+    if (!file || !isFileImg(file)) {
       return;
     }
 
