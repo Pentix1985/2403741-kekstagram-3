@@ -1,31 +1,3 @@
-const MockConfig = Object.freeze({
-  MOCK_DATA_QUANTITY: 25,
-  NAMES: [
-    'Александр',
-    'Анна',
-    'Максим',
-    'Елена',
-    'Дмитрий',
-    'Мария',
-    'Сергей',
-    'Ольга',
-    'Андрей',
-    'Анастасия',
-    'Алексей',
-    'Екатерина',
-    'Иван',
-    'Дарья',
-    'Артеc'
-  ],
-  MIN_SENTENCES_QUANTITY: 1,
-  MAX_SENTENCES_QUANTITY: 2,
-  MIN_LIKES_QUANTITY: 15,
-  MAX_LIKES_QUANTITY: 200,
-  MIN_COMMENTS_QUANTITY: 0,
-  MAX_COMMENTS_QUANTITY: 30,
-  BASE_TEXT: 'Всё отлично! В целом всё неплохо. Но не всё. Когда вы делаете фотографию, хорошо бы убирать палец из кадра. В конце концов это просто непрофессионально. Моя бабушка случайно чихнула с фотоаппаратом в руках и у неё получилась фотография лучше. Я поскользнулся на банановой кожуре и уронил фотоаппарат на кота и у меня получилась фотография лучше. Лица у людей на фотке перекошены, как будто их избивают. Как можно было поймать такой неудачный момент?!',
-});
-
 const RenderPictureConfig = Object.freeze({
   TEMPLATE_NAME: '#picture',
   TEMPLATE_ROOT: '.picture',
@@ -33,6 +5,17 @@ const RenderPictureConfig = Object.freeze({
   TEMPLATE_COMMENTS: '.picture__comments',
 });
 
+const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
+const Route = Object.freeze({
+  GET_DATA: '/data',
+  SEND_DATA: '/',
+});
+const Method = {
+  GET: 'GET',
+  POST: 'POST',
+};
+
+const ERROR_TIMER = 5000;
 const COMMENTS_DISPLAY = 5;
 
 const formDataConfig = Object.freeze({
@@ -43,7 +26,9 @@ const formDataConfig = Object.freeze({
   MIN_UPLOAD_IMAGE_SCALE: 25,
   MAX_UPLOAD_IMAGE_SCALE: 100,
   UPLOAD_IMAGE_SCALE_STEP: 25,
+  FILE_TYPES: ['jpg', 'jpeg', 'png'],
   EFFECTS: {
+    none: { filter: 'none', expansion: '', min: 0, max: 1, step: 0.1 },
     chrome: { filter: 'grayscale', expansion: '', min: 0, max: 1, step: 0.1 },
     sepia: { filter: 'sepia', expansion: '', min: 0, max: 1, step: 0.1 },
     marvin: { filter: 'invert', expansion: '%', min: 0, max: 100, step: 1 },
@@ -58,9 +43,12 @@ const CommentConfig = Object.freeze({
 });
 
 export {
-  MockConfig,
   RenderPictureConfig,
   COMMENTS_DISPLAY,
   CommentConfig,
-  formDataConfig
+  formDataConfig,
+  BASE_URL,
+  Route,
+  ERROR_TIMER,
+  Method
 };

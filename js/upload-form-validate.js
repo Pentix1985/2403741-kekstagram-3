@@ -1,4 +1,4 @@
-import { formDataConfig } from './configs';
+import { formDataConfig } from './configs.js';
 
 const { HASH_MIN_LENGTH, HASH_MAX_COUNT, DESCRIPTION_MAX_LENGTH } = formDataConfig;
 const imgUploadForm = document.querySelector('.img-upload__form');

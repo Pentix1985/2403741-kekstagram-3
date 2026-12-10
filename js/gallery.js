@@ -2,9 +2,10 @@ import { RenderPictureConfig } from './configs.js';
 import { createPictures } from './create-pictures.js';
 import { createFullscreen } from './create-fullscreen.js';
 import { createUploadForm } from './create-upload-form.js';
+import { isFileImg } from './utils.js';
 
-function createGallery(galleryContainerClassName, mockData) {
-  const pictures = createPictures(galleryContainerClassName, mockData, RenderPictureConfig);
+function createGallery(galleryContainerClassName, data) {
+  const pictures = createPictures(galleryContainerClassName, data, RenderPictureConfig);
 
   const picturesContainer = document.querySelector(galleryContainerClassName);
   const bigPictureContainer = document.querySelector('.big-picture');
@@ -27,7 +28,7 @@ function createGallery(galleryContainerClassName, mockData) {
   const onClickUploadImg = (evt) => {
     const file = evt.target.files[0];
 
-    if (!file) {
+    if (!file || !isFileImg(file)) {
       return;
     }
 
