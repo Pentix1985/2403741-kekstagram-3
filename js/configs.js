@@ -17,6 +17,10 @@ const Method = {
 
 const ERROR_TIMER = 5000;
 const COMMENTS_DISPLAY = 5;
+const filters = Object.freeze({
+  MAX_RANDOM_IMG: 10,
+  DELAY: 500
+});
 
 const formDataConfig = Object.freeze({
   HASH_MIN_LENGTH: 1,
@@ -50,5 +54,6 @@ export {
   BASE_URL,
   Route,
   ERROR_TIMER,
-  Method
+  Method,
+  filters
 };

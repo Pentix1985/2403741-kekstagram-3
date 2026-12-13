@@ -37,6 +37,7 @@ const isFileImg = (file) => {
   return ['jpg', 'jpeg', 'png'].some((extension) => fileName.endsWith(extension));
 };
 
+// Функция создает задержку перед вызовом каллбека
 function throttle (callback, delayBetweenFrames) {
   let lastTime = 0;
 
@@ -50,6 +51,7 @@ function throttle (callback, delayBetweenFrames) {
   };
 }
 
+// Функция сбрасывает тайсер вызова коллбека
 function debounce (callback, timeoutDelay = 500) {
   let timeoutId;
 

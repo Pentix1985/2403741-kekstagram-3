@@ -5,6 +5,9 @@ function createPictures(pictureContainer, data, config) {
   const picturesList = document.querySelector(pictureContainer);
   const picturesFragment = document.createDocumentFragment();
 
+  const elementsToRemove = picturesList.querySelectorAll('.picture');
+  elementsToRemove.forEach((el) => el.remove());
+
   const createPicture = (
     {
       url,
