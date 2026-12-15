@@ -1,4 +1,4 @@
-import { formDataConfig } from './configs.js';
+import { FormDataConfig } from './configs.js';
 
 function initEffectsEditor(formElem, imgUploadPreview, signal) {
   const currentEffectElem = formElem.querySelector('input[name="effect"]:checked');
@@ -6,7 +6,7 @@ function initEffectsEditor(formElem, imgUploadPreview, signal) {
   const sliderElement = formElem.querySelector('.effect-level__slider');
   const imgUploadEffectsContainer = formElem.querySelector('.img-upload__effects');
   const effectLevelValue = formElem.querySelector('.effect-level__value');
-  const { EFFECTS } = formDataConfig;
+  const { EFFECTS } = FormDataConfig;
   let currentEffect = currentEffectElem?.value;
 
   if (sliderElement.noUiSlider) {

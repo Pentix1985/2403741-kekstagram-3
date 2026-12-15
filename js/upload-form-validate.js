@@ -1,6 +1,6 @@
-import { formDataConfig } from './configs.js';
+import { FormDataConfig } from './configs.js';
 
-const { HASH_MIN_LENGTH, HASH_MAX_COUNT, DESCRIPTION_MAX_LENGTH } = formDataConfig;
+const { HASH_MIN_LENGTH, HASH_MAX_COUNT, DESCRIPTION_MAX_LENGTH } = FormDataConfig;
 const imgUploadForm = document.querySelector('.img-upload__form');
 const pristine = new Pristine(imgUploadForm, {
   classTo: 'img-upload__field-wrapper',

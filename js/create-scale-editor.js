@@ -1,4 +1,4 @@
-import { formDataConfig } from './configs.js';
+import { FormDataConfig } from './configs.js';
 
 function initScaleEditor(scaleValueElement, scaleSmallerElement, scaleBigger, imgUploadPreview, signal) {
   const {
@@ -6,7 +6,7 @@ function initScaleEditor(scaleValueElement, scaleSmallerElement, scaleBigger, im
     UPLOAD_IMAGE_SCALE_STEP,
     MIN_UPLOAD_IMAGE_SCALE,
     MAX_UPLOAD_IMAGE_SCALE
-  } = formDataConfig;
+  } = FormDataConfig;
   let currentUploadImageScale = INITIAL_UPLOAD_IMAGE_SCALE;
 
   const setScale = (nextScale) => {

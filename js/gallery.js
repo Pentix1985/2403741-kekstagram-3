@@ -2,8 +2,7 @@ import { RenderPictureConfig } from './configs.js';
 import { createPictures } from './create-pictures.js';
 import { createFullscreen } from './create-fullscreen.js';
 
-function createGallery(galleryContainerClassName, data) {
-  const pictures = createPictures(galleryContainerClassName, data, RenderPictureConfig);
+function createGallery(galleryContainerClassName, picturesData) {
 
   const picturesContainer = document.querySelector(galleryContainerClassName);
   const bigPictureContainer = document.querySelector('.big-picture');
@@ -12,7 +11,9 @@ function createGallery(galleryContainerClassName, data) {
     return;
   }
 
-  const onPictureClicked = (evt) => {
+  const pictures = createPictures(galleryContainerClassName, picturesData, RenderPictureConfig);
+
+  const onPictureClick = (evt) => {
     const picture = evt.target.closest('.picture');
     const pictureData = pictures.get(picture);
 
@@ -22,7 +23,7 @@ function createGallery(galleryContainerClassName, data) {
     }
   };
 
-  picturesContainer.addEventListener('click', onPictureClicked);
+  picturesContainer.addEventListener('click', onPictureClick);
 }
 
 export { createGallery };

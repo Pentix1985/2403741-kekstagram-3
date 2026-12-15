@@ -1,15 +1,15 @@
 import { createGallery } from './gallery.js';
 import { generateRandomNumber, debounce } from './utils.js';
-import { filters } from './configs.js';
+import { Filters } from './configs.js';
 
 function initFilters(pictureContainer, data) {
   const filtersWrapper = document.querySelector('.img-filters');
 
   filtersWrapper.classList.remove('img-filters--inactive');
 
-  const setActiveClass = (elem) => {
+  const setActiveClass = (element) => {
     filtersWrapper.querySelector('.img-filters__button--active').classList.remove('img-filters__button--active');
-    elem.classList.add('img-filters__button--active');
+    element.classList.add('img-filters__button--active');
   };
 
   const setDefaultData = (pictures) => {
@@ -17,25 +17,25 @@ function initFilters(pictureContainer, data) {
   };
 
   const setRandomData = (pictures) => {
-    const uniqNums = new Set();
-    const count = Math.min(filters.MAX_RANDOM_IMG, pictures.length);
+    const uniqueNumbers = new Set();
+    const count = Math.min(Filters.MAX_RANDOM_IMG, pictures.length);
 
-    while(uniqNums.size < count) {
-      uniqNums.add(generateRandomNumber(0, pictures.length - 1));
+    while(uniqueNumbers.size < count) {
+      uniqueNumbers.add(generateRandomNumber(0, pictures.length - 1));
     }
 
-    const randomPictures = [...uniqNums].map((uniqNum) => pictures[uniqNum]);
+    const randomPictures = [...uniqueNumbers].map((uniqueNumber) => pictures[uniqueNumber]);
 
     createGallery(pictureContainer, randomPictures);
   };
 
   const setDiscussionData = (pictures) => {
     const sortedPictures = [...pictures];
-    sortedPictures.sort((picture1, picture2) => picture2?.comments?.length - picture1?.comments?.length);
+    sortedPictures.sort((pictureFirst, pictureSecond) => pictureSecond?.comments?.length - pictureFirst?.comments?.length);
     createGallery(pictureContainer, sortedPictures);
   };
 
-  const debounceDataRender = debounce((button) => {
+  const renderDebouncedData = debounce((button) => {
     if (button.id === 'filter-random') {
       setRandomData(data);
       return;
@@ -47,9 +47,9 @@ function initFilters(pictureContainer, data) {
     }
 
     setDefaultData(data);
-  }, filters.DELAY);
+  }, Filters.DELAY);
 
-  filtersWrapper.addEventListener('click', (evt) => {
+  const onFiltersWrapperClick = (evt) => {
     const button = evt.target.closest('.img-filters__button');
 
     if (!button || button.classList.contains('img-filters__button--active')) {
@@ -57,8 +57,10 @@ function initFilters(pictureContainer, data) {
     }
 
     setActiveClass(button);
-    debounceDataRender(button);
-  });
+    renderDebouncedData(button);
+  };
+
+  filtersWrapper.addEventListener('click', onFiltersWrapperClick);
 }
 
 export { initFilters };
