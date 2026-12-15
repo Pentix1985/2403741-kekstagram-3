@@ -9,6 +9,10 @@ function initEffectsEditor(formElem, imgUploadPreview, signal) {
   const { EFFECTS } = formDataConfig;
   let currentEffect = currentEffectElem?.value;
 
+  if (sliderElement.noUiSlider) {
+    sliderElement.noUiSlider.destroy();
+  }
+
   noUiSlider.create(sliderElement, { range: { min: 0, max: 1 },
     start: 0, connect: 'lower' });
 
