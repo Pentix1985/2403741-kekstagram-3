@@ -2,6 +2,8 @@ import { RenderPictureConfig } from './configs.js';
 import { createPictures } from './create-pictures.js';
 import { createFullscreen } from './create-fullscreen.js';
 
+let abortController = null;
+
 function createGallery(galleryContainerClassName, picturesData) {
 
   const picturesContainer = document.querySelector(galleryContainerClassName);
@@ -10,6 +12,12 @@ function createGallery(galleryContainerClassName, picturesData) {
   if (!picturesContainer || !bigPictureContainer) {
     return;
   }
+
+  if (abortController) {
+    abortController.abort();
+  }
+
+  abortController = new AbortController();
 
   const pictures = createPictures(galleryContainerClassName, picturesData, RenderPictureConfig);
 
@@ -23,7 +31,9 @@ function createGallery(galleryContainerClassName, picturesData) {
     }
   };
 
-  picturesContainer.addEventListener('click', onPictureClick);
+  picturesContainer.addEventListener('click', onPictureClick, {
+    signal: abortController.signal
+  });
 }
 
 export { createGallery };
