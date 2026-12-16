@@ -1,12 +1,11 @@
 import { getTemplate } from './utils.js';
-import { config } from 'config.js';
 
 function createPictures(pictureContainer, picturesData, renderConfig) {
   const picturesInfo = new WeakMap();
   const picturesList = document.querySelector(pictureContainer);
   const picturesFragment = document.createDocumentFragment();
 
-  const elementsToRemove = picturesList.querySelectorAll(config.TEMPLATE_ROOT);
+  const elementsToRemove = picturesList.querySelectorAll(renderConfig.TEMPLATE_ROOT);
   elementsToRemove.forEach((element) => element.remove());
 
   const createPicture = (

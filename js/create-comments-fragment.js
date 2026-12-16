@@ -1,9 +1,9 @@
 import { createComment } from './create-comment.js';
 
-const createCommentsFragment = (comments, startElem, endElem, commentsCount, commentConfig) => {
+const createCommentsFragment = (comments, startElement, endElement, commentsCount, commentConfig) => {
   const commentsFragment = document.createDocumentFragment();
 
-  for (let i = startElem; i < endElem && i < commentsCount; i++) {
+  for (let i = startElement; i < endElement && i < commentsCount; i++) {
     commentsFragment.append(createComment(comments[i], commentConfig));
   }
 
