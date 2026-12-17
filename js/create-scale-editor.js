@@ -1,22 +1,21 @@
-import { formDataConfig } from './configs.js';
+import { FormDataConfig } from './configs.js';
 
-function initScaleEditor(scaleValueElement, scaleSmallerElement, scaleBigger, imgUploadPreview, signal) {
+function createScaleEditor(scaleValueElement, scaleSmallerElement, scaleBigger, imgUploadPreview, signal) {
   const {
     INITIAL_UPLOAD_IMAGE_SCALE,
     UPLOAD_IMAGE_SCALE_STEP,
     MIN_UPLOAD_IMAGE_SCALE,
     MAX_UPLOAD_IMAGE_SCALE
-  } = formDataConfig;
+  } = FormDataConfig;
   let currentUploadImageScale = INITIAL_UPLOAD_IMAGE_SCALE;
 
   const setScale = (nextScale) => {
     currentUploadImageScale = nextScale;
     scaleValueElement.value = `${currentUploadImageScale}%`;
-    imgUploadPreview.style.transform = `scale(${currentUploadImageScale / 100})`;
+    imgUploadPreview.style.transform = `scale(${currentUploadImageScale / FormDataConfig.PERCENT_DIVIDER})`;
   };
 
-  const onScaleSmallerClicked = () => {
-
+  const onScaleSmallerClick = () => {
     const nextScale = currentUploadImageScale - UPLOAD_IMAGE_SCALE_STEP;
 
     if (nextScale < MIN_UPLOAD_IMAGE_SCALE) {
@@ -26,7 +25,7 @@ function initScaleEditor(scaleValueElement, scaleSmallerElement, scaleBigger, im
     setScale(nextScale);
   };
 
-  const onScaleBiggerClicked = () => {
+  const onScaleBiggerClick = () => {
     const nextScale = currentUploadImageScale + UPLOAD_IMAGE_SCALE_STEP;
 
     if (nextScale > MAX_UPLOAD_IMAGE_SCALE) {
@@ -36,9 +35,9 @@ function initScaleEditor(scaleValueElement, scaleSmallerElement, scaleBigger, im
     setScale(nextScale);
   };
 
-  scaleSmallerElement.addEventListener('click', onScaleSmallerClicked, { signal });
-  scaleBigger.addEventListener('click', onScaleBiggerClicked, { signal });
+  scaleSmallerElement.addEventListener('click', onScaleSmallerClick, { signal });
+  scaleBigger.addEventListener('click', onScaleBiggerClick, { signal });
   setScale(INITIAL_UPLOAD_IMAGE_SCALE);
 }
 
-export { initScaleEditor };
+export { createScaleEditor };

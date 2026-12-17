@@ -1,9 +1,12 @@
 import { getTemplate } from './utils.js';
 
-function createPictures(pictureContainer, data, config) {
+function createPictures(pictureContainer, picturesData, renderConfig) {
   const picturesInfo = new WeakMap();
   const picturesList = document.querySelector(pictureContainer);
   const picturesFragment = document.createDocumentFragment();
+
+  const elementsToRemove = picturesList.querySelectorAll(renderConfig.TEMPLATE_ROOT);
+  elementsToRemove.forEach((element) => element.remove());
 
   const createPicture = (
     {
@@ -35,8 +38,8 @@ function createPictures(pictureContainer, data, config) {
     return pictureTemplate;
   };
 
-  data.forEach((pictureData) => {
-    const picture = createPicture(pictureData, config);
+  picturesData.forEach((pictureData) => {
+    const picture = createPicture(pictureData, renderConfig);
     picturesInfo.set(picture, pictureData);
     picturesFragment.append(picture);
   });

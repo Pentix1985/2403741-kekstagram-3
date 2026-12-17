@@ -17,16 +17,22 @@ const Method = {
 
 const ERROR_TIMER = 5000;
 const COMMENTS_DISPLAY = 5;
+const Filters = Object.freeze({
+  MAX_RANDOM_IMG: 10,
+  DELAY: 500
+});
 
-const formDataConfig = Object.freeze({
+const FormDataConfig = Object.freeze({
   HASH_MIN_LENGTH: 1,
   HASH_MAX_COUNT: 5,
   DESCRIPTION_MAX_LENGTH: 140,
   INITIAL_UPLOAD_IMAGE_SCALE: 100,
   MIN_UPLOAD_IMAGE_SCALE: 25,
   MAX_UPLOAD_IMAGE_SCALE: 100,
+  PERCENT_DIVIDER: 100,
   UPLOAD_IMAGE_SCALE_STEP: 25,
   FILE_TYPES: ['jpg', 'jpeg', 'png'],
+  HASHTAG_REGEX: /^#[a-zа-яё0-9]{1,19}$/,
   EFFECTS: {
     none: { filter: 'none', expansion: '', min: 0, max: 1, step: 0.1 },
     chrome: { filter: 'grayscale', expansion: '', min: 0, max: 1, step: 0.1 },
@@ -46,9 +52,10 @@ export {
   RenderPictureConfig,
   COMMENTS_DISPLAY,
   CommentConfig,
-  formDataConfig,
+  FormDataConfig,
   BASE_URL,
   Route,
   ERROR_TIMER,
-  Method
+  Method,
+  Filters
 };

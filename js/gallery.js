@@ -1,21 +1,27 @@
 import { RenderPictureConfig } from './configs.js';
 import { createPictures } from './create-pictures.js';
 import { createFullscreen } from './create-fullscreen.js';
-import { createUploadForm } from './create-upload-form.js';
-import { isFileImg } from './utils.js';
 
-function createGallery(galleryContainerClassName, data) {
-  const pictures = createPictures(galleryContainerClassName, data, RenderPictureConfig);
+let abortController = null;
+
+function createGallery(galleryContainerClassName, picturesData) {
 
   const picturesContainer = document.querySelector(galleryContainerClassName);
   const bigPictureContainer = document.querySelector('.big-picture');
-  const imgUploadBtn = document.querySelector('.img-upload__input');
 
   if (!picturesContainer || !bigPictureContainer) {
     return;
   }
 
-  const onPictureClicked = (evt) => {
+  if (abortController) {
+    abortController.abort();
+  }
+
+  abortController = new AbortController();
+
+  const pictures = createPictures(galleryContainerClassName, picturesData, RenderPictureConfig);
+
+  const onPictureClick = (evt) => {
     const picture = evt.target.closest('.picture');
     const pictureData = pictures.get(picture);
 
@@ -25,18 +31,9 @@ function createGallery(galleryContainerClassName, data) {
     }
   };
 
-  const onClickUploadImg = (evt) => {
-    const file = evt.target.files[0];
-
-    if (!file || !isFileImg(file)) {
-      return;
-    }
-
-    createUploadForm(file);
-  };
-
-  picturesContainer.addEventListener('click', onPictureClicked);
-  imgUploadBtn.addEventListener('change', onClickUploadImg);
+  picturesContainer.addEventListener('click', onPictureClick, {
+    signal: abortController.signal
+  });
 }
 
 export { createGallery };

@@ -22,31 +22,37 @@ const showModal = (message, isError) => {
     : modalTemplate.querySelector('.success__title');
   modalTemplateTitle.textContent = message;
 
-  const modalTemplateBtn = isError
+  const modalTemplateButton = isError
     ? modalTemplate.querySelector('.error__button')
     : modalTemplate.querySelector('.success__button');
   document.body.append(modalTemplate);
 
-  const close = () => {
+  const closeModal = () => {
     controller.abort();
     document.body.removeChild(modalTemplate);
   };
 
-  document.addEventListener('keydown', (evt) => {
+  const onDocumentKeydown = (evt) => {
     if (isEscapeKey(evt)) {
       evt.stopPropagation();
       evt.preventDefault();
-      close();
+      closeModal();
     }
-  }, { signal, capture: true });
+  };
 
-  modalTemplate.addEventListener('click', (evt) => {
+  const onModalTemplateClick = (evt) => {
     if (!evt.target.closest('.success__inner') && !evt.target.closest('.error__inner')) {
-      close();
+      closeModal();
     }
-  }, { signal });
+  };
 
-  modalTemplateBtn.addEventListener('click', () => close(), { signal });
+  const onModalButtonClick = () => closeModal();
+
+  document.addEventListener('keydown', onDocumentKeydown, { signal, capture: true });
+
+  modalTemplate.addEventListener('click', onModalTemplateClick, { signal });
+
+  modalTemplateButton.addEventListener('click', onModalButtonClick, { signal });
 };
 
 export { showError, showModal };
