@@ -32,6 +32,7 @@ const FormDataConfig = Object.freeze({
   PERCENT_DIVIDER: 100,
   UPLOAD_IMAGE_SCALE_STEP: 25,
   FILE_TYPES: ['jpg', 'jpeg', 'png'],
+  HASHTAG_REGEX: /^#[a-zа-яё0-9]{1,19}$/,
   EFFECTS: {
     none: { filter: 'none', expansion: '', min: 0, max: 1, step: 0.1 },
     chrome: { filter: 'grayscale', expansion: '', min: 0, max: 1, step: 0.1 },

@@ -1,5 +1,5 @@
-import { setImg, closePopupElem, isEscapeKey } from './utils.js';
-import { initScaleEditor } from './create-scale-editor.js';
+import { setImg, closePopupElement, isEscapeKey } from './utils.js';
+import { createScaleEditor } from './create-scale-editor.js';
 import { isFormValid, resetForm } from './upload-form-validate.js';
 import { initEffectsEditor } from './create-effects-editor.js';
 import { uploadNewPicture } from './api.js';
@@ -8,13 +8,13 @@ import { showModal } from './messages.js';
 function createUploadForm(file) {
   const imgUploadOverlay = document.querySelector('.img-upload__overlay');
   const imgUploadPreview = imgUploadOverlay.querySelector('.img-upload__preview img');
-  const imgUploadPreviewCloseBtn = imgUploadOverlay.querySelector('.img-upload__cancel');
+  const imgUploadPreviewCloseButton = imgUploadOverlay.querySelector('.img-upload__cancel');
   const formAbortController = new AbortController();
   const { signal } = formAbortController;
   const scaleControlValue = imgUploadOverlay.querySelector('.scale__control--value');
   const scaleControlValueSmaller = imgUploadOverlay.querySelector('.scale__control--smaller');
   const scaleControlValueBigger = imgUploadOverlay.querySelector('.scale__control--bigger');
-  const submitBtn = imgUploadOverlay.querySelector('.img-upload__submit');
+  const submitButton = imgUploadOverlay.querySelector('.img-upload__submit');
   const uploadForm = document.querySelector('.img-upload__form');
   const hashtags = uploadForm.querySelector('.text__hashtags');
   const description = uploadForm.querySelector('.text__description');
@@ -34,28 +34,28 @@ function createUploadForm(file) {
     URL.revokeObjectURL(objectURL);
     uploadForm.reset();
     resetForm();
-    closePopupElem(imgUploadOverlay, formAbortController);
+    closePopupElement(imgUploadOverlay, formAbortController);
   };
 
-  const onCloseUploadPreviewBtn = (evt) => {
+  const onCloseUploadPreviewButtonClick = (evt) => {
     evt.preventDefault();
     closeUploadForm();
   };
 
-  const onEscapeKeydown = (evt) => {
+  const onDocumentKeydown = (evt) => {
     if (isEscapeKey(evt)) {
       closeUploadForm();
     }
   };
 
-  const onSubmitForm = (evt) => {
+  const onFormSubmit = (evt) => {
     evt.preventDefault();
 
     if (!isFormValid()) {
       return;
     }
 
-    submitBtn.disabled = true;
+    submitButton.disabled = true;
 
     uploadNewPicture(new FormData(uploadForm))
       .then(() => {
@@ -66,7 +66,7 @@ function createUploadForm(file) {
         showModal('Ошибка загрузки изображения', true);
       })
       .finally(() => {
-        submitBtn.disabled = false;
+        submitButton.disabled = false;
       });
   };
 
@@ -76,13 +76,13 @@ function createUploadForm(file) {
     }
   };
 
-  imgUploadPreviewCloseBtn.addEventListener('click', onCloseUploadPreviewBtn, { signal });
-  document.addEventListener('keydown', onEscapeKeydown, { signal });
-  uploadForm.addEventListener('submit', onSubmitForm, { signal });
+  imgUploadPreviewCloseButton.addEventListener('click', onCloseUploadPreviewButtonClick, { signal });
+  document.addEventListener('keydown', onDocumentKeydown, { signal });
+  uploadForm.addEventListener('submit', onFormSubmit, { signal });
   hashtags.addEventListener('keydown', onUploadFormFieldEscKeydown, { signal });
   description.addEventListener('keydown', onUploadFormFieldEscKeydown, { signal });
 
-  initScaleEditor(scaleControlValue, scaleControlValueSmaller, scaleControlValueBigger, imgUploadPreview, signal);
+  createScaleEditor(scaleControlValue, scaleControlValueSmaller, scaleControlValueBigger, imgUploadPreview, signal);
   initEffectsEditor(uploadForm, imgUploadPreview, signal);
 
   imgUploadOverlay.classList.remove('hidden');

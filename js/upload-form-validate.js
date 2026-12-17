@@ -28,7 +28,7 @@ const isHashtagsValid = (value) => {
   const hashTags = hashInput
     .replace(/ {2,}/g, ' ')
     .split(' ')
-    .map((str) => str.toLowerCase());
+    .map((hashtag) => hashtag.toLowerCase());
 
   if (hashTags.length > HASH_MAX_COUNT) {
     hashTagError = 'Не более пяти хештегов';
@@ -40,9 +40,7 @@ const isHashtagsValid = (value) => {
     return false;
   }
 
-  const regex = /^#[a-zа-яё0-9]{1,19}$/;
-
-  if (!hashTags.every((str) => regex.test(str))) {
+  if (!hashTags.every((hashtag) => FormDataConfig.HASHTAG_REGEX.test(hashtag))) {
     hashTagError = 'Хештег должен начинаться с #, содержать только буквы и цифры (до 20 символов)';
     return false;
   }
@@ -73,12 +71,8 @@ pristine.addValidator(
   () => descriptionError
 );
 
-function isFormValid() {
-  return pristine.validate();
-}
+const isFormValid = () => pristine.validate();
 
-function resetForm() {
-  pristine.reset();
-}
+const resetForm = () => pristine.reset();
 
 export { isFormValid, resetForm };

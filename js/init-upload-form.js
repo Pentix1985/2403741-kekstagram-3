@@ -2,9 +2,9 @@ import { isFileImg } from './utils.js';
 import { createUploadForm } from './create-upload-form.js';
 
 function initUploadForm() {
-  const imgUploadBtn = document.querySelector('.img-upload__input');
+  const imgUploadButton = document.querySelector('.img-upload__input');
 
-  const onClickUploadImg = (evt) => {
+  const onUploadImgChange = (evt) => {
     const uploadFile = evt.target.files[0];
 
     if (!uploadFile || !isFileImg(uploadFile)) {
@@ -14,7 +14,7 @@ function initUploadForm() {
     createUploadForm(uploadFile);
   };
 
-  imgUploadBtn.addEventListener('change', onClickUploadImg);
+  imgUploadButton.addEventListener('change', onUploadImgChange);
 }
 
 export { initUploadForm };
