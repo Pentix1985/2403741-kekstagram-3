@@ -33,19 +33,6 @@ const isFileImg = (file) => {
   return FormDataConfig.FILE_TYPES.some((extension) => fileName.endsWith(extension));
 };
 
-const throttle = (callback, delayBetweenFrames) => {
-  let lastTime = 0;
-
-  return (...rest) => {
-    const now = new Date();
-
-    if (now - lastTime >= delayBetweenFrames) {
-      callback.apply(this, rest);
-      lastTime = now;
-    }
-  };
-};
-
 const debounce = (callback, timeoutDelay = Filters.DELAY) => {
   let timeoutId;
 
@@ -63,6 +50,5 @@ export {
   setImg,
   closePopupElement,
   isFileImg,
-  throttle,
   debounce
 };
