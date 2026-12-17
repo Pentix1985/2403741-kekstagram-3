@@ -22,7 +22,6 @@ const Filters = Object.freeze({
   DELAY: 500
 });
 
-// Some comment
 const FormDataConfig = Object.freeze({
   HASH_MIN_LENGTH: 1,
   HASH_MAX_COUNT: 5,
